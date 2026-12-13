@@ -1,6 +1,6 @@
 // Audio: Quellen (Stream, Datei, Mikrofon), Analyse und Raumklang.
 
-const START_STREAMS = somaStreams(SOMA_START)   // Sender-Liste: src/stations.js
+const START_STREAMS = STATIONS[START_STATION].urls   // Sender-Liste: src/stations.js
 const A2R_STREAM = 'http://a2r.twenty4seven.cc:8000/puredata.ogg'
 
 let audio, mic, fft, amplitude, peakDetect, reverb
@@ -54,16 +54,20 @@ function setupAudio() {
 
   audioSourceBtn.addEventListener('click', switchSource)
 
-  // Ausklapp-Menü mit allen SomaFM-Sendern
+  // Ausklapp-Menü mit den Radiosendern, nach Genre gruppiert
   const stationSelect = document.getElementById('stationSelect')
-  for (const [id, name, about] of SOMA_STATIONS) {
-    const option = new Option(name, id, id === SOMA_START, id === SOMA_START)
-    option.title = about
-    stationSelect.add(option)
-  }
+  const groups = {}
+  STATIONS.forEach((station, i) => {
+    if (!groups[station.genre]) {
+      groups[station.genre] = document.createElement('optgroup')
+      groups[station.genre].label = station.genre
+      stationSelect.append(groups[station.genre])
+    }
+    groups[station.genre].append(new Option(station.name, i, i === START_STATION, i === START_STATION))
+  })
   stationSelect.addEventListener('change', () => {
-    const streams = somaStreams(stationSelect.value)
-    playAudio(streams[0], stationSelect.selectedOptions[0].text, streams.slice(1))
+    const station = STATIONS[stationSelect.value]
+    playAudio(station.urls[0], station.name, station.urls.slice(1))
     sourceIsStream = true
   })
   serverAdress.addEventListener('keydown', e => {

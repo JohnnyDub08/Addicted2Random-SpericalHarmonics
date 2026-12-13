@@ -1,66 +1,26 @@
-// Alle SomaFM-Sender für das Ausklapp-Menü (Stand der Liste: somafm.com/listen, Dezember 2026).
-// [Kennung, Name, Kurzbeschreibung]. Die Stream-Adresse entsteht aus der Kennung:
-// https://ice5.somafm.com/<Kennung>-128-aac, als Ausweich-Server ice6.
-// Die Server-Namen können sich ändern; aktuelle Adressen je Sender stehen auf
-// https://somafm.com/<Kennung>/directstreamlinks.html
-const SOMA_SERVERS = ['ice5', 'ice6']
-const SOMA_START = 'tikitime'
+// Radiosender für das Ausklapp-Menü, nach Genre gruppiert.
+// Jeder Sender wurde am 13.12.2026 auf Meisters Mac von der https-Demo-Seite aus geprüft:
+// er lädt in einer fremden Webseite (Freigabe für fremde Seiten, CORS) und liefert
+// Signal in die Web-Audio-Analyse. Adressen aus dem Verzeichnis radio-browser.info.
+// urls: erste Adresse zuerst, weitere springen ein, wenn sie nicht lädt.
+const STATIONS = [
+  { genre: 'Acid Jazz', name: '181.FM Acid Jazz', urls: ['https://listen.181fm.com/181-acidjazz_128k.mp3'] },
+  { genre: 'Acid Jazz', name: '100% Acid Jazz', urls: ['https://mpc1.mediacp.eu:8356/stream'] },
+  { genre: 'Acid Jazz', name: '0nlineradio Jazz', urls: ['https://stream.0nlineradio.com/jazz'] },
 
-const SOMA_STATIONS = [
-  ['7soul', 'Seven Inch Soul', 'Vintage soul from 45 RPM records'],
-  ['beatblender', 'Beat Blender', 'Late-night deep house and downtempo'],
-  ['bootliquor', 'Boot Liquor', 'Americana and roots music'],
-  ['bossa', 'Bossa Beyond', 'Bossa nova, samba and related rhythms'],
-  ['brfm', 'Black Rock FM', 'Eclectic music from the Black Rock Desert'],
-  ['chillits', 'Chillits Radio', 'Chill music'],
-  ['christmas', 'Christmas Lounge', 'Holiday lounge tracks'],
-  ['cliqhop', 'cliqhop idm', 'Blips, beeps and beats (IDM)'],
-  ['covers', 'Covers', 'Cover songs by artists you don\'t expect'],
-  ['darkzone', 'The Dark Zone', 'Darker side of deep ambient'],
-  ['deepspaceone', 'Deep Space One', 'Deep ambient, experimental, space music'],
-  ['defcon', 'DEF CON Radio', 'Music for hacking'],
-  ['deptstore', 'Department Store Christmas', 'Vintage holiday elevator music'],
-  ['digitalis', 'Digitalis', 'Digitally affected analog rock'],
-  ['doomed', 'Doomed', 'Dark industrial and ambient'],
-  ['dronezone', 'Drone Zone', 'Atmospheric textures, minimal beats'],
-  ['dubstep', 'Dub Step Beyond', 'Dubstep, dub and deep bass'],
-  ['dz2', 'Drone Zone 2', 'Eclectic take on atmospheric textures'],
-  ['fluid', 'Fluid', 'Instrumental hip-hop, future soul, liquid trap'],
-  ['folkfwd', 'Folk Forward', 'Indie folk and alt-folk'],
-  ['groovesalad', 'Groove Salad', 'Chilled ambient and downtempo'],
-  ['groovesalad2', 'Groove Salad 2', 'Alternate mix of ambient and downtempo'],
-  ['gsclassic', 'Groove Salad Classic', 'Early 2000s Groove Salad'],
-  ['illstreet', 'Illinois Street Lounge', 'Vintage exotica and bachelor-pad lounge'],
-  ['indiepop', 'Indie Pop Rocks!', 'New and classic indie pop'],
-  ['insound', 'The In-Sound', '1960s and 1970s European pop'],
-  ['jollysoul', 'Jolly Ol\' Soul', 'Soulful holiday music'],
-  ['live', 'SomaFM Live', 'Live events and rebroadcasts'],
-  ['lush', 'Lush', 'Mellow female vocals with electronic touches'],
-  ['metal', 'Metal Detector', 'Metal in many subgenres'],
-  ['missioncontrol', 'Mission Control', 'NASA and space exploration'],
-  ['n5md', 'n5MD Radio', 'Experimental ambient, modern composition, post-rock'],
-  ['poptron', 'PopTron', 'Electropop and indie dance rock'],
-  ['reggae', 'Heavyweight Reggae', 'Reggae, ska and rocksteady'],
-  ['scanner', 'SF Police Scanner', 'San Francisco public safety feed'],
-  ['secretagent', 'Secret Agent', 'Lounge soundtrack for spies and detectives'],
-  ['seventies', 'Left Coast 70s', 'Mellow 1970s album rock'],
-  ['sf1033', 'SF 10-33', 'Ambient music mixed with SF public safety radio'],
-  ['sfinsf', 'SF in SF', 'Author readings: sci-fi, fantasy, horror'],
-  ['sonicuniverse', 'Sonic Universe', 'Avant-garde takes on jazz'],
-  ['spacestation', 'Space Station Soma', 'Spaced-out ambient and mid-tempo electronica'],
-  ['specials', 'SomaFM Specials', 'Rotating special programming'],
-  ['suburbsofgoa', 'Suburbs of Goa', 'Desi-influenced Asian world beats'],
-  ['synphaera', 'Synphaera Radio', 'Modern electronic ambient and space music'],
-  ['thetrip', 'The Trip', 'Progressive house and trance'],
-  ['thistle', 'ThistleRadio', 'Celtic roots and related music'],
-  ['tikitime', 'Tiki Time', 'Tiki and vintage island rhythms'],
-  ['u80s', 'Underground 80s', 'Early 1980s UK synthpop and new wave'],
-  ['vaporwaves', 'Vaporwaves', 'All vaporwave'],
-  ['xmasinfrisko', 'Xmas in Frisko', 'Eclectic, irreverent holiday mix'],
-  ['xmasrocks', 'Christmas Rocks!', 'Indie and alternative holiday music']
-].sort((a, b) => a[1].localeCompare(b[1]))
+  { genre: 'Drum & Bass', name: 'Bassdrive', urls: ['https://ice.bassdrive.net/stream', 'https://bassdrive.radioca.st/stream'] },
+  { genre: 'Drum & Bass', name: 'jungletrain.net', urls: ['https://stream.josh-hill.nl:8000/'] },
+  { genre: 'Drum & Bass', name: 'Liquid DnB', urls: ['https://antares.dribbcast.com/proxy/dave1/stream/'] },
+  { genre: 'Drum & Bass', name: 'Jungle Planet', urls: ['https://phoebe.streamerr.co:3650/;'] },
+  { genre: 'Drum & Bass', name: 'rautemusik Bass', urls: ['https://bass-high.rautemusik.fm/'] },
 
-// Adressen eines Senders: Haupt-Server zuerst, dann die Ausweich-Server
-function somaStreams(id) {
-  return SOMA_SERVERS.map(server => `https://${server}.somafm.com/${id}-128-aac`)
-}
+  // Aus Berlin: die beiden FluxFM-Kanäle. Die übrigen spielen Techno im Berliner Sinn
+  // (Deep, Dub, Minimal), senden aber von anderswo.
+  { genre: 'Techno Berlin', name: 'FluxFM Techno Underground', urls: ['https://fluxmusic.api.radiosphere.io/channels/techno-underground/stream.mp3?quality=10'] },
+  { genre: 'Techno Berlin', name: 'FluxFM Sound of Berlin', urls: ['https://fluxmusic.api.radiosphere.io/channels/sound-of-berlin/stream.mp3?quality=10'] },
+  { genre: 'Techno Berlin', name: 'rautemusik Techno', urls: ['https://streams.rautemusik.fm/techno/mp3-192/?ref=radiobrowser'] },
+  { genre: 'Techno Berlin', name: 'Euphonic Moments (Dub Techno)', urls: ['https://radio.euphonicmoments.com/listen/euphonic-moments/Euphonicmoments_radio256kbps.mp3'] },
+  { genre: 'Techno Berlin', name: 'The Void (Dub/Minimal)', urls: ['https://thevoidrad.io/stream320'] }
+]
+
+const START_STATION = 0   // läuft nach dem ersten Klick

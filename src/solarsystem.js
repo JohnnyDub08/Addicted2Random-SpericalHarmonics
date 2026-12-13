@@ -13,22 +13,27 @@ const TRAVEL_FIRST_PLANET = 2
 const SOLAR_SUN = { size: 100, color: '#ffcc00' }
 
 // name, Größe, Farbe, Bahnradius, Tempo aus planets.js.
+// elements (für "Realistic"): Bahnelemente der NASA/JPL, "Keplerian Elements for Approximate
+// Positions of the Major Planets", Tabelle 1 (gültig 1800–2050, Fehler höchstens 600″):
+// je Wert zum Jahr 2000 und Änderung je Jahrhundert für Exzentrizität, Bahnneigung (Grad),
+// mittlere Länge, Länge des Perihels, Länge des Knotens (Grad). Die große Halbachse fehlt
+// absichtlich: die Abstände im Bild bleiben die aus planets.js.
 // look: Aussehen in der Planetenszene (Textur = Nummer in PLANET_TEXTURES, bands = Gasriese
 // mit Streifen, rings = Wellenform-Ringe wie bisher, disc = Saturnring, moon = Mond).
 const SOLAR_PLANETS = [
-  { name: 'Merkur', size: 5, color: '#80a080', radius: 150, speed: 0.3, look: { texture: 0, rings: 0 } },
-  { name: 'Venus', size: 6, color: '#aacc00', radius: 180, speed: 0.26, look: { texture: 9, rings: 0 } },
-  { name: 'Erde', size: 7, color: '#0000ff', radius: 210, speed: 0.23,
+  { name: 'Merkur', elements: [0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081], size: 5, color: '#80a080', radius: 150, speed: 0.3, look: { texture: 0, rings: 0 } },
+  { name: 'Venus', elements: [0.00677672, -0.00004107, 3.39467605, -0.00078890, 181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418], size: 6, color: '#aacc00', radius: 180, speed: 0.26, look: { texture: 9, rings: 0 } },
+  { name: 'Erde', elements: [0.01671123, -0.00004392, -0.00001531, -0.01294668, 100.46457166, 35999.37244981, 102.93768193, 0.32327364, 0, 0], size: 7, color: '#0000ff', radius: 210, speed: 0.23,
     look: { texture: 10, rings: 0, moon: { x: 4, y: 5, z: 4, size: 0.27, speed: 0.006 } } },
-  { name: 'Mars', size: 8, color: '#ff0000', radius: 250, speed: 0.2,
+  { name: 'Mars', elements: [0.09339410, 0.00007882, 1.84969142, -0.00813131, -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343], size: 8, color: '#ff0000', radius: 250, speed: 0.2,
     look: { texture: 15, rings: 0, moon: { x: 3, y: 3.5, z: 3, size: 0.12, speed: 0.009 } } },
-  { name: 'Jupiter', size: 10, color: '#ffff00', radius: 300, speed: 0.17,
+  { name: 'Jupiter', elements: [0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106], size: 10, color: '#ffff00', radius: 300, speed: 0.17,
     look: { bands: true, rings: 4, moon: { x: 5, y: 6, z: 4, size: 0.15, speed: 0.008 } } },
-  { name: 'Saturn', size: 12, color: '#ffffff', radius: 350, speed: 0.14,
+  { name: 'Saturn', elements: [0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794], size: 12, color: '#ffffff', radius: 350, speed: 0.14,
     look: { bands: true, rings: 7, disc: true, moon: { x: 7, y: 6, z: 5, size: 0.12, speed: 0.006 } } },
-  { name: 'Uranus', size: 7, color: '#0000ff', radius: 420, speed: 0.13,
+  { name: 'Uranus', elements: [0.04725744, -0.00004397, 0.77263783, -0.00242939, 313.23810451, 428.48202785, 170.95427630, 0.40805281, 74.01692503, 0.04240589], size: 7, color: '#0000ff', radius: 420, speed: 0.13,
     look: { texture: 8, tint: '#7fe0e8', rings: 5, moon: { x: 4, y: 4, z: 6, size: 0.14, speed: 0.007 } } },
-  { name: 'Neptun', size: 5, color: '#0000ff', radius: 450, speed: 0.11,
+  { name: 'Neptun', elements: [0.00859048, 0.00005105, 1.77004347, 0.00035372, -55.12002969, 218.45945325, 44.96476227, -0.32241464, 131.78422574, -0.00508664], size: 5, color: '#0000ff', radius: 450, speed: 0.11,
     look: { texture: 1, rings: 4, moon: { x: 5, y: 4, z: 5, size: 0.2, speed: 0.008 } } },
   // Versteck: fast schwarz, weit draußen, ohne Spur. Klick darauf = Zufallsplanet.
   { name: '???', size: 4, color: '#101016', radius: 620, speed: 0.05, hidden: true }
@@ -43,9 +48,51 @@ const TRAIL_DRIFT = 3          // so weit zieht die Spur je Schritt nach hinten 
                                // hier nach unten, damit das System mit der Figur in dieselbe Richtung fliegt)
 
 // Ziele je Stufe
-const SOLAR_ALONE = { scale: 5, world: [-28900, 2100, -16000], blend: 0, trail: 0, sun: 1, time: 1 }
-const SOLAR_SYSTEM = { scale: 6, world: [0, 2700, 0], blend: 1, trail: 1, sun: 1, time: 1 }
-const SOLAR_PLANET = { sunDistance: 90000, world: [0, 0, 0], blend: 1, trail: 0.35, sun: 0.3, time: 0.04 }
+const SOLAR_ALONE = { scale: 5, world: [-28900, 2100, -16000], blend: 0, trail: 0, sun: 1 }
+const SOLAR_SYSTEM = { scale: 6, world: [0, 2700, 0], blend: 1, trail: 1, sun: 1 }
+const SOLAR_PLANET = { sunDistance: 90000, world: [0, 0, 0], blend: 1, trail: 0.35, sun: 0.3 }
+
+// Systemuhr: zählt Takte; ein Takt bei Faktor 1 = ein Bild bei 60 Bildern je Sekunde
+// (so lief planets.js). Der Regler "Orbit" stellt den Faktor ein, gleich für System und
+// Planetenszene. Die Erde braucht bei Faktor 1 EARTH_YEAR_TICKS Takte für eine Runde.
+const EARTH_YEAR_TICKS = Math.PI * 2 / (0.1 * 0.23)
+const DAYS_PER_TICK = 365.25 / EARTH_YEAR_TICKS   // "Realistic": so viele Tage je Takt
+
+function orbitFactor() {
+  return 0.02 * Math.pow(50, P.orbitSlider.value / 100)   // 0,02 … 1
+}
+
+function orbitLabel() {
+  const f = orbitFactor()
+  return P.realOrbitCheck.value
+    ? 'Tage/s=' + Math.round(DAYS_PER_TICK * 60 * f)
+    : 'Jahr=' + Math.round(EARTH_YEAR_TICKS / 60 / f) + 's'
+}
+
+function julianDate(date) {
+  return date.getTime() / 86400000 + 2440587.5
+}
+
+// Heliozentrische Länge (Bogenmaß) aus den JPL-Elementen, Formeln der JPL-Seite
+function heliocentricLongitude(el, jd) {
+  const T = (jd - 2451545.0) / 36525
+  const rad = Math.PI / 180
+  const e = el[0] + el[1] * T
+  const I = (el[2] + el[3] * T) * rad
+  const L = el[4] + el[5] * T
+  const peri = el[6] + el[7] * T
+  const node = (el[8] + el[9] * T) * rad
+  const w = peri * rad - node                               // Argument des Perihels
+  const M = ((((L - peri) % 360) + 540) % 360 - 180) * rad  // mittlere Anomalie, -180°…180°
+  let E = M + e * Math.sin(M)                               // Kepler-Gleichung lösen
+  for (let i = 0; i < 6; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E))
+  const xp = Math.cos(E) - e
+  const yp = Math.sqrt(1 - e * e) * Math.sin(E)
+  const cw = Math.cos(w), sw = Math.sin(w), cn = Math.cos(node), sn = Math.sin(node), ci = Math.cos(I)
+  const x = (cw * cn - sw * sn * ci) * xp + (-sw * cn - cw * sn * ci) * yp
+  const y = (cw * sn + sw * cn * ci) * xp + (-sw * sn + cw * cn * ci) * yp
+  return Math.atan2(y, x)
+}
 
 function atPlanet() {
   return P.travel.value >= TRAVEL_FIRST_PLANET
@@ -106,24 +153,43 @@ class SolarSystem {
     this.blend = SOLAR_ALONE.blend
     this.trail = SOLAR_ALONE.trail
     this.sunSize = SOLAR_ALONE.sun
-    this.timeScale = SOLAR_ALONE.time
     this.time = 0
+    this.realStartJD = julianDate(new Date())   // "Realistic": Datum beim Einschalten …
+    this.realStartTime = 0                      // … und Stand der Systemuhr dazu
     this.lastFocus = -1
     this.lastTarget = createVector(0, 0, 0)
     this.pos = SOLAR_PLANETS.map(() => createVector(0, 0, 0))
     this.vis = SOLAR_PLANETS.map(() => 1)   // der angeflogene Planet verschwindet in der großen Szene
     this.trails = SOLAR_PLANETS.map(() => ({ xyz: new Float32Array(TRAIL_LENGTH * 3), head: 0, count: 0 }))
-    this.place(this.time)
+    this.place()
   }
 
   get scale() {
     return Math.exp(this.logScale)
   }
 
-  // Bahn aus planets.js; time zählt Frames der Systemuhr
-  place(time) {
+  // Simuliertes Datum im Modus "Realistic"
+  realJD() {
+    return this.realStartJD + (this.time - this.realStartTime) * DAYS_PER_TICK
+  }
+
+  realDateText() {
+    return new Date((this.realJD() - 2440587.5) * 86400000).toLocaleDateString('de-DE')
+  }
+
+  // Haken "Realistic": ab jetzt die echten Stellungen von heute; alte Spuren passen nicht mehr
+  setRealistic() {
+    this.realStartJD = julianDate(new Date())
+    this.realStartTime = this.time
+    for (const t of this.trails) t.count = 0
+  }
+
+  // Bahn aus planets.js, oder mit "Realistic" die echte Länge zum simulierten Datum
+  place() {
+    const real = P.realOrbitCheck.value
+    const jd = real ? this.realJD() : 0
     SOLAR_PLANETS.forEach((pl, k) => {
-      const angle = time * 0.1 * pl.speed
+      const angle = real && pl.elements ? heliocentricLongitude(pl.elements, jd) : this.time * 0.1 * pl.speed
       this.pos[k].set(pl.radius * cos(angle), cos(angle) * pl.size * 5, pl.radius * sin(angle))
     })
   }
@@ -158,10 +224,10 @@ class SolarSystem {
   }
 
   update() {
-    // Systemuhr: in der Planetenszene langsamer, die Spuren bekommen weiter einen Punkt je Uhr-Frame
+    // Systemuhr nach dem Regler "Orbit"; die Spuren bekommen einen Punkt je Takt
     const before = Math.floor(this.time)
-    this.time += this.timeScale
-    this.place(this.time)
+    this.time += orbitFactor() * Math.min(deltaTime, 100) / (1000 / 60)
+    this.place()
     if (Math.floor(this.time) !== before) this.recordTrails()
 
     const travel = P.travel.value
@@ -186,7 +252,6 @@ class SolarSystem {
     this.blend = lerp(this.blend, stage.blend, 0.03)
     this.trail = lerp(this.trail, stage.trail, 0.03)
     this.sunSize = lerp(this.sunSize, stage.sun, 0.03)
-    this.timeScale = lerp(this.timeScale, stage.time, 0.03)
     for (let i = 0; i < this.vis.length; i++) this.vis[i] = lerp(this.vis[i], i === k ? 0 : 1, 0.05)
   }
 
