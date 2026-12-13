@@ -80,6 +80,7 @@ const PARAMS = [
 
   title('Scene'),
   check('backgroundCheck', 'background', 'Background', true, true),
+  check('analyzerCheck', 'analyzer', 'Analyzer', true, true, { onChange: on => setAnalyzer(on) }),
   range('colorSlider', 'colorSet', 0, COLOR_SETS.length - 1, 0, 0, v => COLOR_SETS[v].name, { morph: false }),
 
   title('Extras'),

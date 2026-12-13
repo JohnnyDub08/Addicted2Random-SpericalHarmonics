@@ -3,6 +3,7 @@ let sketch = function (p) {
     p.setup = function () {
       var canvasp = p.createCanvas(312, 117)
       canvasp.parent('canvasid')
+      setAnalyzer(P.analyzerCheck.value)
     }
     p.draw = function () {
       if (sidebar) {
@@ -34,4 +35,11 @@ let sketch = function (p) {
   }
   
   let node = document.createElement('div')
-  new p5(sketch, node)
+  const analyzerView = new p5(sketch, node)
+
+// Haken "Analyzer": aus = Anzeige weg und Bildschleife angehalten, es wird nichts berechnet
+function setAnalyzer(on) {
+  document.getElementById('canvasid').style.display = on ? '' : 'none'
+  if (on) analyzerView.loop()
+  else analyzerView.noLoop()
+}
