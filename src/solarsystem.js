@@ -12,7 +12,8 @@ const TRAVEL_FIRST_PLANET = 2
 
 const SOLAR_SUN = { size: 100, color: '#ffcc00' }
 
-// name, Größe, Farbe, Bahnradius, Tempo aus planets.js.
+// name, Farbe, Bahnradius, Tempo aus planets.js. Größe: Quadratwurzel des echten Radius,
+// Erde = 7 wie in planets.js (dort 5, 6, 7, 8, 10, 12, 7, 5 – Reihenfolge stimmte nicht).
 // elements (für "Realistic"): Bahnelemente der NASA/JPL, "Keplerian Elements for Approximate
 // Positions of the Major Planets", Tabelle 1 (gültig 1800–2050, Fehler höchstens 600″):
 // je Wert zum Jahr 2000 und Änderung je Jahrhundert für Exzentrizität, Bahnneigung (Grad),
@@ -21,19 +22,19 @@ const SOLAR_SUN = { size: 100, color: '#ffcc00' }
 // look: Aussehen in der Planetenszene (Textur = Nummer in PLANET_TEXTURES, bands = Gasriese
 // mit Streifen, rings = Wellenform-Ringe wie bisher, disc = Saturnring, moon = Mond).
 const SOLAR_PLANETS = [
-  { name: 'Merkur', elements: [0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081], size: 5, color: '#80a080', radius: 150, speed: 0.3, look: { texture: 0, rings: 0 } },
-  { name: 'Venus', elements: [0.00677672, -0.00004107, 3.39467605, -0.00078890, 181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418], size: 6, color: '#aacc00', radius: 180, speed: 0.26, look: { texture: 9, rings: 0 } },
+  { name: 'Merkur', elements: [0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081], size: 4.3, color: '#80a080', radius: 150, speed: 0.3, look: { texture: 0, rings: 0 } },
+  { name: 'Venus', elements: [0.00677672, -0.00004107, 3.39467605, -0.00078890, 181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418], size: 6.8, color: '#aacc00', radius: 180, speed: 0.26, look: { texture: 9, rings: 0 } },
   { name: 'Erde', elements: [0.01671123, -0.00004392, -0.00001531, -0.01294668, 100.46457166, 35999.37244981, 102.93768193, 0.32327364, 0, 0], size: 7, color: '#0000ff', radius: 210, speed: 0.23,
     look: { texture: 10, rings: 0, moon: { x: 4, y: 5, z: 4, size: 0.27, speed: 0.006 } } },
-  { name: 'Mars', elements: [0.09339410, 0.00007882, 1.84969142, -0.00813131, -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343], size: 8, color: '#ff0000', radius: 250, speed: 0.2,
+  { name: 'Mars', elements: [0.09339410, 0.00007882, 1.84969142, -0.00813131, -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343], size: 5.1, color: '#ff0000', radius: 250, speed: 0.2,
     look: { texture: 15, rings: 0, moon: { x: 3, y: 3.5, z: 3, size: 0.12, speed: 0.009 } } },
-  { name: 'Jupiter', elements: [0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106], size: 10, color: '#ffff00', radius: 300, speed: 0.17,
+  { name: 'Jupiter', elements: [0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106], size: 23.2, color: '#ffff00', radius: 300, speed: 0.17,
     look: { bands: true, rings: 4, moon: { x: 5, y: 6, z: 4, size: 0.15, speed: 0.008 } } },
-  { name: 'Saturn', elements: [0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794], size: 12, color: '#ffffff', radius: 350, speed: 0.14,
+  { name: 'Saturn', elements: [0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794], size: 21.2, color: '#ffffff', radius: 350, speed: 0.14,
     look: { bands: true, rings: 7, disc: true, moon: { x: 7, y: 6, z: 5, size: 0.12, speed: 0.006 } } },
-  { name: 'Uranus', elements: [0.04725744, -0.00004397, 0.77263783, -0.00242939, 313.23810451, 428.48202785, 170.95427630, 0.40805281, 74.01692503, 0.04240589], size: 7, color: '#0000ff', radius: 420, speed: 0.13,
+  { name: 'Uranus', elements: [0.04725744, -0.00004397, 0.77263783, -0.00242939, 313.23810451, 428.48202785, 170.95427630, 0.40805281, 74.01692503, 0.04240589], size: 14, color: '#0000ff', radius: 420, speed: 0.13,
     look: { texture: 8, tint: '#7fe0e8', rings: 5, moon: { x: 4, y: 4, z: 6, size: 0.14, speed: 0.007 } } },
-  { name: 'Neptun', elements: [0.00859048, 0.00005105, 1.77004347, 0.00035372, -55.12002969, 218.45945325, 44.96476227, -0.32241464, 131.78422574, -0.00508664], size: 5, color: '#0000ff', radius: 450, speed: 0.11,
+  { name: 'Neptun', elements: [0.00859048, 0.00005105, 1.77004347, 0.00035372, -55.12002969, 218.45945325, 44.96476227, -0.32241464, 131.78422574, -0.00508664], size: 13.8, color: '#0000ff', radius: 450, speed: 0.11,
     look: { texture: 1, rings: 4, moon: { x: 5, y: 4, z: 5, size: 0.2, speed: 0.008 } } },
   // Versteck: fast schwarz, weit draußen, ohne Spur. Klick darauf = Zufallsplanet.
   { name: '???', size: 4, color: '#101016', radius: 620, speed: 0.05, hidden: true }
