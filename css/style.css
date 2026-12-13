@@ -141,3 +141,14 @@ body {
   font-size: 5rem;
   transition: all 0.01s;
 }
+
+#stationSelect {
+  width: 100%;
+  max-width: none;
+  margin: 0.3rem 0;
+}
+
+#stationSelect option {
+  background-color: #262126;
+  color: ivory;
+}

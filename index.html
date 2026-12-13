@@ -7,15 +7,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Addicted2Random</title>
-  <script src="js/p5.js"></script>
-  <script src="js/p5.sound.js"></script>
+  <script src="js/p5.min.js"></script>
+  <script src="js/p5.sound.min.js"></script>
   <script src="js/p5.easycam.js"></script>
   <script src="utils/map2.js"></script>
+  <script src="src/colors.js"></script>
+  <script src="src/shaders.js"></script>
+  <script src="src/solarsystem.js"></script>
+  <script src="src/params.js"></script>
+  <script src="src/presets.js"></script>
+  <script src="src/stations.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/camera.js"></script>
+  <script src="src/lights.js"></script>
+  <script src="src/figur.js"></script>
+  <script src="src/stars.js"></script>
+  <script src="src/planet.js"></script>
+  <script src="src/morph.js"></script>
+  <script src="src/midi.js"></script>
   <script src="sketch.js"></script>
   <script src="nav/sidebar.js"></script>
  <!--  <script src="nav/spectrum.js"></script> -->
-  <script src="nav/save.js"></script>
-  <script src="nav/load.js"></script>
   <script src="nav/landing.js"></script>
 </head>
 
@@ -38,277 +50,31 @@
       <h1><u class="schrift">Addicted2Random</u></h1>
 
       <div class="el" id="canvasid"></div> <!-- Audio Visualisation -->
-      <input class="button" onchange="readFile(this)" type="file">
+      <input class="button" id="presetFile" type="file">
 
-      <div class="row">
-        <div class="col-sm-9">
-          <h3 class="schrift">SphericalHarmonics</h3>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-2100" max="2100" value="-770" class="slider" id="m0Slider">
-        </div>
-        <div class="col-sm-3">
-          <label id="m0" class="schrift">m0</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="0" max="9" value="1" class="slider" id="m1Slider">
-        </div>
-        <div class="col-sm-3">
-          <label id="m1" class="schrift">m1</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-2100" max="2100" value="-470" class="slider" id="m2Slider">
-        </div>
-        <div class="col-sm-3">
-          <label id="m2" class="schrift">m2</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="0" max="9" value="1" class="slider" id="m3Slider">
-        </div>
-        <div class="col-sm-3">
-          <label id="m3" class="schrift">m3</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-2100" max="2100" value="1170" class="slider" id="m4Slider">
-        </div>
-        <div class="col-sm-3">
-          <label id="m4" class="schrift">m4</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="0" max="9" value="1" class="slider" id="m5Slider">
-        </div>
-        <div class="col-sm-3">
-          <label id="m5" class="schrift">m5</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-2100" max="2100" value="-270" class="slider" id="m6Slider">
-        </div>
-        <div class="col-sm-3">
-          <label id="m6" class="schrift">m6</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="0" max="9" value="1" class="slider" id="m7Slider">
-        </div>
-        <div class="col-sm-3">
-          <label id="m7" class="schrift">m7</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-1">
-          <input type="checkbox" name="autoMorph" id="morphCheck">
-        </div>
-        <div class="col-sm-11">
-          <label for="autoMorph" class="schrift">AutoMorph</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="1" max="1000" value="100" class="slider" id="morphSlider">
-        </div>
-        <div class="col-sm-3">
-          <label id="speed" class="schrift">speed</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <h3 class="schrift">FFTStrength</h3>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-2100" max="2100" value="1380" class="slider" id="strenghtSliderm0">
-        </div>
-        <div class="col-sm-3">
-          <label id="sM0" class="schrift">m0</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-2100" max="2100" value="1140" class="slider" id="strenghtSliderm2">
-        </div>
-        <div class="col-sm-3">
-          <label id="sM2" class="schrift">m2</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-900" max="900" value="-900" class="slider" id="strenghtSliderm4">
-        </div>
-        <div class="col-sm-3">
-          <label id="sM4" class="schrift">m4</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-900" max="900" value="900" class="slider" id="strenghtSliderm6">
-        </div>
-        <div class="col-sm-3">
-          <label id="sM6" class="schrift">m6</label>
-        </div>
-      </div>
-      <div class="col-sm-9">
-        <h3 class="schrift">FFTSmooth</h3>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="0" max="100" value="80" class="slider" id="smoothSlider">
-        </div>
-        <div class="col-sm-3">
-          <label id="smth" class="schrift">smth</label>
-        </div>
-      </div>
+      <!-- Regler und Haken: werden aus der Tabelle in src/params.js gebaut -->
+      <div id="controls"></div>
 
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="0" max="100" value="0" class="slider" id="smoothSliderM0">
-        </div>
-        <div class="col-sm-3">
-          <label id="smthM0" class="schrift">m0</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="0" max="100" value="0" class="slider" id="smoothSliderM2">
-        </div>
-        <div class="col-sm-3">
-          <label id="smthM2" class="schrift">m2</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="0" max="100" value="0" class="slider" id="smoothSliderM4">
-        </div>
-        <div class="col-sm-3">
-          <label id="smthM4" class="schrift">m4</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="0" max="100" value="0" class="slider" id="smoothSliderM6">
-        </div>
-        <div class="col-sm-3">
-          <label id="smthM6" class="schrift">m6</label>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="col-sm-1">
-          <input type="checkbox" name="spaceTravel" id="spaceCheck">
-        </div>
-        <div class="col-sm-11">
-          <label for="spaceTravel" class="schrift">SpaceTravel</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="0" max="50000" value="33000" class="slider" id="spaceSlider">
-        </div>
-        <div class="col-sm-3">
-          <label id="travelSpeed" class="schrift">speed</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-1">
-          <input type="checkbox" name="rotate" id="rotateCheck">
-        </div>
-        <div class="col-sm-11">
-          <label for="rotate" class="schrift">AutoRotate</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-1000" max="1000" value="100" class="slider" id="rotateSliderX">
-        </div>
-        <div class="col-sm-3">
-          <label id="x" class="schrift">X</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-1000" max="1000" value="0" class="slider" id="rotateSliderY">
-        </div>
-        <div class="col-sm-3">
-          <label id="y" class="schrift">Y</label>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-9">
-          <input type="range" min="-1000" max="1000" value="0" class="slider" id="rotateSliderZ">
-        </div>
-        <div class="col-sm-3">
-          <label id="z" class="schrift">Z</label>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="col-sm-6">
-          <div class="row">
-            <div class="col-sm-2">
-              <input type="checkbox" name="peakDetect" id="peakCheck">
-            </div>
-            <div class="col-sm-10">
-              <label for="peakDetect" class="schrift">PeakDetect</label>
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-6">
-          <div class="row">
-            <div class="col-sm-2">
-              <input type="checkbox" name="lights" id="lightCheck">
-            </div>
-            <div class="col-sm-10">
-              <label for="lights" class="schrift">ShowLights</label>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-6">
-          <div class="row">
-            <div class="col-sm-2">
-              <input type="checkbox" name="res" id="resCheck">
-            </div>
-            <div class="col-sm-10">
-              <label for="res" class="schrift">HighRes</label>
-            </div>
-          </div>
-        </div>
-
-      </div>
       <div class="buttons">
         <button type="button" class="button" id="audioSource">Mic/External</button>
         <button type="button" class="button" id="resetBtn">Reset</button>
         <button type="button" class="button" id="loadBtn">LoadValues</button>
         <button type="button" class="button" id="saveBtn">SaveValues</button>
+        <button type="button" class="button" id="saveFileBtn">SaveFile</button>
       </div>
+      <select class="button" id="stationSelect" title="SomaFM-Sender"></select>
       <div class="buttons">
         <div class="textinput" id="dropZone">
           <p class="button">Drag AudioFile here</p><!-- class="schrift"  id="drop" -->
         </div>
-         <input type="text" value="https://ice4.somafm.com/groovesalad-128-aac" id="server">
+         <input type="text" id="server">
       </div>
     </div>
   </div>
 
   <main>
   </main>
-  <script src="js/anime.js"></script>
+  <script src="js/anime.min.js"></script>
   <script src="nav/anim.js"></script>
 </body>
 
